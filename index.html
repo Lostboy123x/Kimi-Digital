@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimi Digital — Local Google Maps &amp; WhatsApp Growth Agency</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              950: '#2e1065',
+              900: '#3b0764',
+              800: '#4c1d95',
+              700: '#5b21b6',
+              600: '#6d28d9',
+              100: '#f3e8ff',
+              50: '#faf5ff'
+            },
+            gold: {
+              600: '#b45309',
+              500: '#d97706',
+              400: '#fbbf24',
+              100: '#fef3c7',
+              50: '#fffbeb'
+            }
+          }
+        }
+      }
+    };
+
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    .hero-grad {
+      background: linear-gradient(135deg, #2e1065 0%, #3b0764 55%, #581c87 100%);
+    }
+    .gold-glow {
+      box-shadow: 0 10px 28px -8px rgba(217, 119, 6, 0.45);
+    }
+    .card-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-lift:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(46, 16, 101, 0.16);
+    }
+    .toast-enter {
+      animation: slideUp 0.25s ease-out forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translate(-50%, 14px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-800 antialiased">
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-purple-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <span class="w-9 h-9 rounded-lg bg-royal-950 flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+          </svg>
+        </span>
+        <span class="font-extrabold text-royal-950 text-lg tracking-tight">Kimi Digital</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+        <a href="#compare" class="hover:text-royal-700 transition">Why Us</a>
+        <a href="#process" class="hover:text-royal-700 transition">How It Works</a>
+        <a href="#plans" class="hover:text-royal-700 transition">Plans</a>
+        <a href="#addons" class="hover:text-royal-700 transition">Add-Ons</a>
+        <a href="#businesses" class="hover:text-royal-700 transition">Who We Help</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="langToggle" type="button" class="text-xs font-extrabold border border-purple-200 bg-royal-50 hover:bg-purple-100 text-royal-900 px-3 py-2 rounded-lg transition whitespace-nowrap">
+          EN / Hinglish
+        </button>
+        <a href="#audit" id="navCta" class="hidden sm:inline-flex items-center gap-1.5 bg-royal-950 hover:bg-royal-800 text-gold-400 font-bold text-sm px-4 py-2 rounded-lg transition">
+          Free 5-Min Audit
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg border border-purple-200 text-royal-950 hover:bg-royal-50">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-purple-100 bg-white px-4 py-3 space-y-2 text-sm font-semibold text-slate-700">
+      <a href="#compare" class="block py-1.5 hover:text-royal-700">Why Us</a>
+      <a href="#process" class="block py-1.5 hover:text-royal-700">How It Works</a>
+      <a href="#plans" class="block py-1.5 hover:text-royal-700">Plans &amp; Pricing</a>
+      <a href="#addons" class="block py-1.5 hover:text-royal-700">Add-Ons</a>
+      <a href="#businesses" class="block py-1.5 hover:text-royal-700">Who We Help</a>
+      <a href="#audit" class="block text-center mt-2 bg-royal-950 text-gold-400 font-bold py-2.5 rounded-lg">Book Free 5-Min Audit</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero-grad text-white relative overflow-hidden">
+    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-gold-400/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-purple-400/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20 relative">
+      <div class="inline-flex items-center gap-2 rounded-full border border-gold-400/40 bg-white/10 px-3.5 py-1.5 text-xs font-bold tracking-widest uppercase text-gold-400 mb-6">
+        Kumhari &bull; Bhilai &bull; Raipur
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight max-w-3xl">
+        <span id="heroTitleText">Turn Google Searches &amp; WhatsApp Chats Into <span class="text-gold-400">Paying Customers.</span></span>
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-purple-100/90 max-w-2xl leading-relaxed">
+        <span id="heroSubText">We help local showrooms, clinics, salons, gyms, and growing businesses rank higher on Google Maps, reply faster on WhatsApp, and collect more 5-star reviews&mdash;without tech headaches.</span>
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="#audit" class="inline-flex items-center justify-center gap-2 bg-gold-400 hover:bg-amber-300 text-royal-950 font-extrabold px-6 py-3.5 rounded-xl gold-glow transition">
+          Book Free 5-Min Audit
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <a href="#plans" class="inline-flex items-center justify-center gap-2 border border-purple-200/40 bg-white/10 hover:bg-white/15 text-white font-bold px-6 py-3.5 rounded-xl transition">
+          View Plans &amp; Pricing
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl">
+        <div class="flex items-center gap-3 rounded-xl border border-gold-400/35 bg-white/10 px-4 py-3 text-sm font-semibold">
+          <svg class="w-5 h-5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          48-Hour Live Setup
+        </div>
+        <div class="flex items-center gap-3 rounded-xl border border-gold-400/35 bg-white/10 px-4 py-3 text-sm font-semibold">
+          <svg class="w-5 h-5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          &#8377;0 Advance on Starter
+        </div>
+        <div class="flex items-center gap-3 rounded-xl border border-gold-400/35 bg-white/10 px-4 py-3 text-sm font-semibold">
+          <svg class="w-5 h-5 text-gold-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          No Long-Term Lock-In
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEFORE VS AFTER -->
+  <section id="compare" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="text-xs font-extrabold uppercase tracking-widest text-royal-700">The Real Problem</div>
+    <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-royal-950 tracking-tight">Why Nearby Customers Choose Another Shop Online</h2>
+    <p class="mt-2 text-slate-600 max-w-2xl">Before calling or visiting, local buyers check Google Maps first&mdash;then message on WhatsApp. Small gaps quietly send ready customers to your competitors.</p>
+
+    <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="rounded-2xl border border-red-200 bg-red-50/70 p-6">
+        <div class="flex items-center gap-2.5 text-red-800 font-extrabold text-lg mb-4">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+          Before Working With Us
+        </div>
+        <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+          <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold mt-0.5">&times;</span><span>Missing opening hours, phone number, or key service keywords</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold mt-0.5">&times;</span><span>Few recent photos or unanswered customer reviews</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold mt-0.5">&times;</span><span>Slow manual replies typing rates &amp; sending photos all day</span></li>
+          <li class="flex items-start gap-2.5"><span class="text-red-600 font-bold mt-0.5">&times;</span><span>No easy way for happy buyers to leave a 5-star review</span></li>
+        </ul>
+      </div>
+
+      <div class="rounded-2xl border border-purple-200 bg-royal-50 p-6">
+        <div class="flex items-center gap-2.5 text-royal-800 font-extrabold text-lg mb-4">
+          <svg class="w-6 h-6 shrink-0 text-royal-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          After Our Setup
+        </div>
+        <ul class="space-y-3 text-sm sm:text-base text-slate-700">
+          <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Complete Google profile tuned for local search terms</span></li>
+          <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Real storefront &amp; product photos with active weekly updates</span></li>
+          <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>WhatsApp profile catalog, auto-greeting &amp; instant quick replies</span></li>
+          <li class="flex items-start gap-2.5"><svg class="w-5 h-5 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Counter QR standee turning walk-ins into 5-star reviews</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-royal-600 p-5 text-center">
+        <div class="text-3xl font-extrabold text-royal-950">48 hrs</div>
+        <div class="mt-1 text-sm font-medium text-slate-600">From kickoff to live Google &amp; WhatsApp setup</div>
+      </div>
+      <div class="rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-gold-500 p-5 text-center">
+        <div class="text-3xl font-extrabold text-royal-950">1 Order</div>
+        <div class="mt-1 text-sm font-medium text-slate-600">Often covers the entire &#8377;3,000 Starter fee</div>
+      </div>
+      <div class="rounded-xl bg-slate-50 border border-slate-200 border-t-4 border-t-royal-600 p-5 text-center">
+        <div class="text-3xl font-extrabold text-royal-950">100%</div>
+        <div class="mt-1 text-sm font-medium text-slate-600">Ownership stays with you &mdash; we work as Manager</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 STEPS -->
+  <section id="process" class="bg-royal-50/60 border-y border-purple-100 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-royal-700">Simple Process</div>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-royal-950 tracking-tight">How We Launch You in 3 Easy Steps</h2>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="card-lift rounded-2xl bg-white border border-purple-100 p-6">
+          <div class="w-10 h-10 rounded-full bg-royal-950 text-gold-400 font-extrabold flex items-center justify-center text-base mb-4">1</div>
+          <h3 class="text-lg font-extrabold text-royal-950">Free 5-Min Audit</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">We open your Google listing live on your phone and point out the exact gaps costing you calls right now.</p>
+        </div>
+        <div class="card-lift rounded-2xl bg-white border border-purple-100 p-6">
+          <div class="w-10 h-10 rounded-full bg-royal-950 text-gold-400 font-extrabold flex items-center justify-center text-base mb-4">2</div>
+          <h3 class="text-lg font-extrabold text-royal-950">48-Hour Build</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">We optimize your profile, build your WhatsApp Business catalog &amp; replies, and print your QR review standee.</p>
+        </div>
+        <div class="card-lift rounded-2xl bg-white border border-purple-100 p-6">
+          <div class="w-10 h-10 rounded-full bg-royal-950 text-gold-400 font-extrabold flex items-center justify-center text-base mb-4">3</div>
+          <h3 class="text-lg font-extrabold text-royal-950">Inspect &amp; Grow</h3>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Check everything live on your phone first. Pay only once satisfied&mdash;then optionally add monthly care or automation.</p>
+        </div>
+      </div>
+
+      <!-- Zero Advance Box -->
+      <div class="mt-8 rounded-2xl border border-amber-200 border-l-4 border-l-gold-500 bg-gold-50 p-5 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6 text-gold-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+        </div>
+        <div>
+          <h3 class="font-extrabold text-amber-900">Zero-Advance Trust Promise</h3>
+          <p class="text-sm text-amber-900/90 mt-0.5 leading-relaxed">On our <strong>Starter Growth Setup (&#8377;3,000)</strong>, you pay <strong>&#8377;0 upfront</strong>. We complete the work first, walk you through every update on your own phone, and take payment only when you are happy with the result.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PLANS -->
+  <section id="plans" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-widest text-royal-700">Transparent Packages</div>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-royal-950 tracking-tight">Growth Plans Built for Every Stage</h2>
+      </div>
+      <label class="inline-flex items-center gap-2.5 bg-royal-50 border border-purple-200 rounded-full px-4 py-2 text-xs sm:text-sm font-bold text-royal-900 cursor-pointer select-none">
+        <input id="trialToggle" type="checkbox" checked class="accent-royal-700 w-4 h-4 rounded" />
+        Highlight Launch Partner 30-Day Trial
+      </label>
+    </div>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Tier 1 -->
+      <div class="card-lift rounded-2xl border-2 border-royal-600 bg-gradient-to-b from-royal-50 via-white to-white p-6 flex flex-col">
+        <span class="self-start text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-royal-700 text-white">Most Popular Start</span>
+        <h3 class="mt-3 text-xl font-extrabold text-royal-950">Starter Growth Setup</h3>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span class="text-3xl font-extrabold text-royal-950">&#8377;3,000</span>
+          <span class="text-sm font-semibold text-slate-500">one-time</span>
+        </div>
+        <div class="mt-1 text-xs font-bold text-royal-700 pb-4 border-b border-purple-100">&#8377;0 Advance &bull; Pay After Live</div>
+
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 flex-1">
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Full Google Business Profile overhaul (categories, hours &amp; holiday timings)</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>750-char keyword description &amp; 8&ndash;12 services/products with prices</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>10+ real photos uploaded &amp; replies to past Google reviews</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Free WhatsApp Business app: greeting, quick replies &amp; <strong>manual profile catalog</strong></span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>1 printed counter Google Review QR code standee</span></li>
+        </ul>
+
+        <div id="starterBonusPill" class="mt-4 rounded-lg bg-gold-50 border border-amber-200 px-3 py-2 text-xs font-semibold text-amber-900">
+          Bonus: Ask about your first 30 days of Monthly Care (&#8377;2,500 value) free!
+        </div>
+
+        <button type="button" data-select-plan="Starter Growth Setup (₹3,000 one-time)" class="mt-4 w-full py-2.5 rounded-xl bg-royal-950 hover:bg-royal-800 text-gold-400 font-bold text-sm transition">
+          Choose Starter Setup
+        </button>
+      </div>
+
+      <!-- Tier 2 -->
+      <div class="card-lift rounded-2xl border border-slate-200 bg-white p-6 flex flex-col">
+        <span class="self-start text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-200 text-royal-950">Stay Active</span>
+        <h3 class="mt-3 text-xl font-extrabold text-royal-950">Monthly Care Plan</h3>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span class="text-3xl font-extrabold text-royal-950">&#8377;2,500</span>
+          <span class="text-sm font-semibold text-slate-500">/ month</span>
+        </div>
+        <div class="mt-1 text-xs font-bold text-royal-700 pb-4 border-b border-slate-200">Optional &bull; Cancel Anytime</div>
+
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 flex-1">
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>4 weekly Google Maps posts (offers, arrivals &amp; announcements)</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Polite, timely replies to every new customer review</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span><strong>Weekly &ldquo;Permanently Closed&rdquo; edit protection</strong> &amp; hour checks</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>2&ndash;4 ready-to-post offer graphics for WhatsApp Status &amp; Broadcasts</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>1-page monthly report: calls, views &amp; direction requests</span></li>
+        </ul>
+
+        <p class="mt-4 text-xs text-slate-500">Keeps your listing fresh and protected ahead of competitors.</p>
+        <button type="button" data-select-plan="Monthly Care Plan (₹2,500/month)" class="mt-4 w-full py-2.5 rounded-xl border-2 border-royal-950 text-royal-950 hover:bg-royal-50 font-bold text-sm transition">
+          Choose Monthly Care
+        </button>
+      </div>
+
+      <!-- Tier 3 -->
+      <div class="card-lift rounded-2xl border-2 border-royal-950 bg-gradient-to-b from-purple-50/70 via-white to-white p-6 flex flex-col">
+        <span class="self-start text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-royal-950 text-gold-400 border border-gold-400/40">Automation Upgrade</span>
+        <h3 class="mt-3 text-xl font-extrabold text-royal-950">Smart WhatsApp Bot</h3>
+        <div class="mt-2 flex items-baseline gap-1.5">
+          <span class="text-3xl font-extrabold text-royal-950">&#8377;5K&ndash;8K</span>
+          <span class="text-sm font-semibold text-slate-500">setup</span>
+        </div>
+        <div class="mt-1 text-xs font-bold text-royal-700 pb-4 border-b border-purple-100">+ &#8377;2.5K&ndash;4K/mo &bull; API Extra*</div>
+
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-700 flex-1">
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>24&times;7 <strong>auto-sent clickable buttons</strong> (Catalog, Brochure PDF &amp; Location) &mdash; zero typing</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Smart lead filter (requirement &amp; budget) to screen out time-pass inquiries</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Direct showroom visit, demo, or clinic slot booking on WhatsApp</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Auto-saved contacts &amp; repeat-offer follow-up broadcasts</span></li>
+          <li class="flex items-start gap-2"><svg class="w-4 h-4 text-royal-600 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Clinic missed-call WhatsApp reply &amp; salon live-queue alerts</span></li>
+        </ul>
+
+        <p class="mt-4 text-xs text-slate-500">*Official WhatsApp API &amp; Meta fees billed directly at actuals.</p>
+        <button type="button" data-select-plan="Smart WhatsApp Bot (₹5K–8K setup)" class="mt-4 w-full py-2.5 rounded-xl bg-gold-500 hover:bg-gold-600 text-white font-bold text-sm transition">
+          Request Automation Demo
+        </button>
+      </div>
+    </div>
+
+    <!-- Listing Protection Callout -->
+    <div class="mt-8 rounded-2xl bg-royal-950 text-white p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Built Into Monthly Care</div>
+        <h3 class="mt-1 text-lg sm:text-xl font-extrabold">Did you know a stranger can mark your shop &ldquo;Permanently Closed&rdquo; on Google?</h3>
+        <p class="mt-1 text-sm text-purple-100/90 max-w-2xl">We verify your ownership, check weekly for wrong edits, keep hours/phone consistent everywhere, and reopen false closures the same day.</p>
+      </div>
+      <a href="#audit" class="shrink-0 inline-flex items-center justify-center rounded-xl bg-gold-400 hover:bg-amber-300 text-royal-950 font-extrabold text-sm px-5 py-3 transition">
+        Check My Listing Free
+      </a>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE WHATSAPP DEMO -->
+  <section id="demo" class="bg-royal-50/70 border-y border-purple-100 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-royal-700">See The Difference</div>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-royal-950 tracking-tight">Manual Profile Catalog vs. 24&times;7 Auto-Button Bot</h2>
+        <p class="mt-2 text-sm sm:text-base text-slate-600">Switch modes below and tap the buttons inside the phone to experience what your customers see.</p>
+
+        <div class="mt-5 inline-flex p-1 rounded-xl bg-white border border-purple-200 shadow-sm">
+          <button id="demoTabManual" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-royal-900 transition">
+            Starter: Manual Catalog
+          </button>
+          <button id="demoTabAuto" type="button" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-royal-950 text-gold-400 transition">
+            Smart Bot: Auto Buttons
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-8 flex justify-center">
+        <div class="w-full max-w-sm rounded-3xl bg-slate-900 p-3 shadow-2xl border-4 border-slate-800">
+          <div class="rounded-2xl overflow-hidden bg-[#efeae2]">
+            <!-- WA Header -->
+            <div class="bg-[#075e54] text-white px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-gold-400 text-royal-950 font-extrabold text-xs flex items-center justify-center">KD</div>
+                <div>
+                  <div class="text-sm font-bold leading-tight">Your Showroom / Clinic</div>
+                  <div id="demoStatus" class="text-[11px] text-emerald-100">online &bull; instant reply bot</div>
+                </div>
+              </div>
+              <span class="text-[10px] font-bold bg-white/15 px-2 py-0.5 rounded-full">DEMO</span>
+            </div>
+
+            <!-- WA Chat Body -->
+            <div id="demoChatBody" class="p-3.5 space-y-2.5 min-h-[265px] max-h-[300px] overflow-y-auto text-xs">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- WA Footer -->
+            <div class="bg-[#f0f2f5] px-3 py-2 flex items-center justify-between gap-2 border-t border-slate-200">
+              <span class="text-[11px] text-slate-500">Tap any button above to test</span>
+              <button id="demoResetBtn" type="button" class="text-[11px] font-bold text-royal-800 hover:underline">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD-ONS & SECTORS -->
+  <section id="addons" class="bg-slate-50 border-t border-slate-200 py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-royal-700">On-Demand Add-Ons</div>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-royal-950 tracking-tight">Specialized Upgrades as You Scale</h2>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="rounded-2xl bg-white border border-slate-200 p-6">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-lg font-extrabold text-royal-950">Reels &amp; Short Video Editing</h3>
+            <span class="text-xs font-bold text-royal-700 bg-royal-50 border border-purple-200 px-3 py-1 rounded-full whitespace-nowrap">Custom Quote</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Polished vertical videos for Instagram Reels, WhatsApp Status, and Google profile updates&mdash;ideal for gyms, salons, and showrooms.</p>
+        </div>
+
+        <div class="rounded-2xl bg-white border border-slate-200 p-6">
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-lg font-extrabold text-royal-950">Restaurant QR Menu &amp; Ordering</h3>
+            <span class="text-xs font-bold text-royal-700 bg-royal-50 border border-purple-200 px-3 py-1 rounded-full whitespace-nowrap">Custom Project</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-600 leading-relaxed">Digital QR menus for local cafes, or full table-ordering &amp; kitchen-flow automation projects scoped for larger restaurants.</p>
+        </div>
+      </div>
+
+      <div id="businesses" class="mt-14">
+        <div class="text-xs font-extrabold uppercase tracking-widest text-royal-700">Built For</div>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-royal-950 tracking-tight">Businesses That Grow Fastest With Us</h2>
+        <p class="mt-1 text-sm text-slate-600">Tap any category below to see what we usually fix first.</p>
+
+        <div id="sectorButtons" class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <button type="button" data-sector="showrooms" class="sector-btn flex items-center gap-2.5 p-3.5 rounded-xl border-2 border-royal-700 bg-royal-50 text-royal-950 font-bold text-sm text-left transition">
+            <svg class="w-5 h-5 text-royal-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 9v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9"></path><path d="M9 22V12h6v10M2 10.6L12 2l10 8.6"></path></svg>
+            Furniture &amp; Showrooms
+          </button>
+          <button type="button" data-sector="clinics" class="sector-btn flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-royal-950 font-bold text-sm text-left transition">
+            <svg class="w-5 h-5 text-royal-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            Clinics &amp; Dental Care
+          </button>
+          <button type="button" data-sector="salons" class="sector-btn flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-royal-950 font-bold text-sm text-left transition">
+            <svg class="w-5 h-5 text-royal-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line></svg>
+            Salons &amp; Barber Shops
+          </button>
+          <button type="button" data-sector="gyms" class="sector-btn flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-royal-950 font-bold text-sm text-left transition">
+            <svg class="w-5 h-5 text-royal-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5h11M6.5 17.5h11M4 10v4M20 10v4M8 8v8M16 8v8"></path></svg>
+            Gyms &amp; Fitness Studios
+          </button>
+          <button type="button" data-sector="mobile" class="sector-btn flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-royal-950 font-bold text-sm text-left transition">
+            <svg class="w-5 h-5 text-royal-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+            Mobile &amp; Electronics
+          </button>
+          <button type="button" data-sector="creators" class="sector-btn flex items-center gap-2.5 p-3.5 rounded-xl border border-slate-200 bg-white hover:border-purple-300 text-royal-950 font-bold text-sm text-left transition">
+            <svg class="w-5 h-5 text-royal-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 7l-7 5 7 5V7z"></path><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            Creators &amp; Freelancers
+          </button>
+        </div>
+
+        <div id="sectorDetail" class="mt-4 rounded-xl bg-white border border-purple-200 p-4 text-sm text-slate-700">
+          <strong class="text-royal-950">Furniture &amp; Showrooms:</strong> Complete opening hours, product-keyword description (sofa, bed, wardrobe, dining table), WhatsApp photo catalog, and QR review standee to turn showroom visits into 5-star reviews.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+    <div class="text-center mb-8">
+      <div class="text-xs font-extrabold uppercase tracking-widest text-royal-700">Quick Answers</div>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-royal-950 tracking-tight">Common Questions From Shop Owners</h2>
+    </div>
+
+    <div class="space-y-3" id="faqList">
+      <div class="rounded-xl border border-purple-100 bg-white overflow-hidden">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-royal-950 hover:bg-royal-50/60 transition">
+          <span>Will you take ownership of my Google account?</span>
+          <span class="faq-icon text-royal-700 text-xl leading-none">+</span>
+        </button>
+        <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+          Never. You always remain the Primary Owner of your Google Business Profile and WhatsApp number. We only request temporary Manager access to optimize and update your listing safely.
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-purple-100 bg-white overflow-hidden">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-royal-950 hover:bg-royal-50/60 transition">
+          <span>Do I need to pay anything upfront?</span>
+          <span class="faq-icon text-royal-700 text-xl leading-none">+</span>
+        </button>
+        <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+          No. On the &#8377;3,000 Starter Growth Setup, you pay &#8377;0 advance. We complete the work first, show everything live on your own phone, and take payment only when you are satisfied.
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-purple-100 bg-white overflow-hidden">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-royal-950 hover:bg-royal-50/60 transition">
+          <span>Can I cancel the &#8377;2,500/month Care Plan anytime?</span>
+          <span class="faq-icon text-royal-700 text-xl leading-none">+</span>
+        </button>
+        <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+          Yes, there is zero long-term lock-in. You can stop anytime and keep your upgraded Google profile, photos, WhatsApp catalog, and printed QR standee forever.
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-purple-100 bg-white overflow-hidden">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-royal-950 hover:bg-royal-50/60 transition">
+          <span>Do I need a website to get started?</span>
+          <span class="faq-icon text-royal-700 text-xl leading-none">+</span>
+        </button>
+        <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+          Not at all. Most local businesses start with just their Google Maps profile and WhatsApp Business link (wa.me), which already turns nearby searches into calls and walk-ins.
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-purple-100 bg-white overflow-hidden">
+        <button type="button" class="faq-btn w-full flex items-center justify-between gap-4 px-5 py-4 text-left font-bold text-royal-950 hover:bg-royal-50/60 transition">
+          <span>Are WhatsApp API fees included in the Smart Bot price?</span>
+          <span class="faq-icon text-royal-700 text-xl leading-none">+</span>
+        </button>
+        <div class="faq-answer hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">
+          No, official WhatsApp API platform fees and per-message Meta charges are billed directly to your business at actuals—so pricing stays 100% transparent with zero hidden markups.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FREE AUDIT FORM & FOOTER CTA -->
+  <section id="audit" class="hero-grad text-white py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <div class="text-xs font-extrabold uppercase tracking-widest text-gold-400">Free 5-Minute Review</div>
+        <h2 class="mt-2 text-2xl sm:text-4xl font-extrabold leading-tight">Ready for a Free Google Maps Audit?</h2>
+        <p class="mt-3 text-purple-100/90 leading-relaxed max-w-lg">
+          Send your business name and area. We&rsquo;ll review your Google listing live and share 2&ndash;3 quick wins to bring more calls and walk-ins&mdash;zero obligation.
+        </p>
+
+        <div class="mt-8 rounded-2xl border border-gold-400/40 bg-white/10 p-5 space-y-2 text-sm max-w-sm">
+          <div class="text-xs font-extrabold uppercase tracking-wider text-gold-400">Contact Details</div>
+          <div class="font-extrabold text-lg">Kimi Digital</div>
+          <div class="text-purple-100">Abhinav Gajbhiye</div>
+          <div class="text-purple-100">WhatsApp: <a href="https://wa.me/917000505721?text=Hi%20Abhinav%2C%20I%20want%20a%20free%205-minute%20Google%20Maps%20audit%20for%20my%20business." target="_blank" rel="noopener" class="font-extrabold text-gold-400 underline hover:text-amber-300">+91 70005 05721</a></div>
+          <div class="text-purple-200 text-xs pt-1">Kumhari &bull; Bhilai &bull; Raipur, Chhattisgarh</div>
+        </div>
+      </div>
+
+      <form id="auditForm" class="rounded-2xl bg-white text-slate-800 p-6 shadow-2xl space-y-4">
+        <h3 class="text-lg font-extrabold text-royal-950">Prepare Your WhatsApp Audit Request</h3>
+        <div>
+          <label for="bizName" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Business Name &amp; Area</label>
+          <input id="bizName" type="text" required placeholder="e.g. Om Furniture, Kumhari" class="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bizType" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Business Category</label>
+            <select id="bizType" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600 bg-white">
+              <option>Furniture / Showroom</option>
+              <option>Clinic / Dental Care</option>
+              <option>Salon / Barber Shop</option>
+              <option>Gym / Fitness Studio</option>
+              <option>Mobile / Electronics</option>
+              <option>Restaurant / Cafe</option>
+              <option>Creator / Freelancer</option>
+              <option>Other Local Business</option>
+            </select>
+          </div>
+          <div>
+            <label for="planSelect" class="block text-xs font-bold uppercase tracking-wide text-slate-600 mb-1">Plan of Interest</label>
+            <select id="planSelect" class="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-royal-600 bg-white">
+              <option>Starter Growth Setup (₹3,000 one-time)</option>
+              <option>Monthly Care Plan (₹2,500/month)</option>
+              <option>Smart WhatsApp Bot (₹5K–8K setup)</option>
+              <option>Reels / Video Editing Add-On</option>
+              <option>Restaurant QR Menu / Ordering</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-royal-950 hover:bg-royal-800 text-gold-400 font-extrabold text-sm transition">
+          Generate &amp; Copy WhatsApp Message
+        </button>
+
+        <div id="msgPreviewBox" class="hidden rounded-xl bg-royal-50 border border-purple-200 p-3.5 text-xs text-royal-950 space-y-2">
+          <div class="font-bold uppercase tracking-wide text-royal-700">Ready-to-Send Message</div>
+          <p id="msgPreviewText" class="leading-relaxed whitespace-pre-line"></p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a id="openWaLink" href="https://wa.me/917000505721" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-[#128c7e] hover:bg-[#075e54] text-white font-bold px-3.5 py-2 rounded-lg text-xs transition">
+              Send on WhatsApp Now &rarr;
+            </a>
+            <button id="copyAgainBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-bold text-royal-800 underline hover:text-royal-950">
+              Copy message again
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 mt-12 pt-6 border-t border-white/15 text-center text-xs text-purple-200/80">
+      100% transparent pricing &bull; Your Google &amp; WhatsApp accounts always stay under your ownership. &bull; <button id="privacyBtn" type="button" class="underline hover:text-gold-400">Privacy &amp; Terms</button>
+    </div>
+  </section>
+
+  <!-- FLOATING WHATSAPP BUTTON -->
+  <a href="https://wa.me/917000505721?text=Hi%20Abhinav%2C%20I%20saw%20your%20website%20and%20want%20to%20know%20more%20about%20the%20Google%20Maps%20%26%20WhatsApp%20setup." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 bg-[#128c7e] hover:bg-[#075e54] text-white font-extrabold text-sm px-4 py-3 rounded-full shadow-2xl border-2 border-gold-400/70 transition">
+    <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.48 1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.79h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0012.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 005.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 00-3.48-8.42z"/></svg>
+    <span class="hidden sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- PRIVACY & TERMS MODAL -->
+  <div id="privacyModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-purple-100">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-lg font-extrabold text-royal-950">Privacy &amp; Service Terms</h3>
+        <button id="closePrivacyBtn" type="button" class="text-slate-500 hover:text-royal-950 font-bold text-xl leading-none">&times;</button>
+      </div>
+      <div class="space-y-2.5 text-sm text-slate-600 leading-relaxed">
+        <p><strong class="text-royal-950">Account Ownership:</strong> Clients retain 100% Primary Owner access to their Google Business Profile and WhatsApp accounts at all times.</p>
+        <p><strong class="text-royal-950">Data Privacy:</strong> Any business details or photos shared are used strictly for setting up and maintaining your listing or catalog.</p>
+        <p><strong class="text-royal-950">Payments &amp; Third-Party Fees:</strong> Starter Setup (&#8377;3,000) has zero advance and is payable once live. Optional Monthly Care can be cancelled anytime. Official WhatsApp API &amp; Meta fees for automation plans are billed directly at actuals.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-royal-950 text-gold-400 border border-gold-400/40 px-4 py-2.5 rounded-xl text-sm font-bold shadow-xl"></div>
+
+  <script>
+    const sectorCopy = {
+      showrooms: '<strong>Furniture &amp; Showrooms:</strong> Complete opening hours, product-keyword description (sofa, bed, wardrobe, dining table), WhatsApp photo catalog, and QR review standee to turn showroom visits into 5-star reviews.',
+      clinics: '<strong>Clinics &amp; Dental Care:</strong> Verified clinic hours, treatment list, Google trust reviews, and optional Tier 3A missed-call WhatsApp follow-up with direct appointment slot booking.',
+      salons: '<strong>Salons &amp; Barber Shops:</strong> Service price menu on Google, clean transformation photos, QR review standee, and optional digital queue / turn-alert automation for busy weekends.',
+      gyms: '<strong>Gyms &amp; Fitness Studios:</strong> Membership pricing visibility, real equipment &amp; floor photos, instant WhatsApp inquiry replies, and optional short Reels add-on.',
+      mobile: '<strong>Mobile &amp; Electronics:</strong> Fast WhatsApp catalog for models &amp; offers, accurate Google location &amp; hours, plus reputation recovery through steady genuine reviews.',
+      creators: '<strong>Creators &amp; Freelancers:</strong> Automatic 4-question WhatsApp client filter (content type, complexity, references, volume) + instant portfolio link before quoting.'
+    };
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      toast.classList.add('toast-enter');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Mobile menu toggle
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.add('hidden');
+      });
+    });
+
+    // Launch Partner trial toggle
+    document.getElementById('trialToggle').addEventListener('change', (e) => {
+      const pill = document.getElementById('starterBonusPill');
+      pill.classList.toggle('hidden', !e.target.checked);
+    });
+
+    // Plan selection buttons
+    document.querySelectorAll('[data-select-plan]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const plan = btn.getAttribute('data-select-plan');
+        const select = document.getElementById('planSelect');
+        for (const opt of select.options) {
+          if (opt.value === plan || opt.textContent === plan) {
+            select.value = opt.value;
+            break;
+          }
+        }
+        document.getElementById('audit').scrollIntoView({ behavior: 'smooth' });
+        showToast('Selected: ' + plan);
+      });
+    });
+
+    // Sector interactive pills
+    document.querySelectorAll('.sector-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.sector-btn').forEach(b => {
+          b.classList.remove('border-2', 'border-royal-700', 'bg-royal-50');
+          b.classList.add('border', 'border-slate-200', 'bg-white');
+        });
+        btn.classList.remove('border', 'border-slate-200', 'bg-white');
+        btn.classList.add('border-2', 'border-royal-700', 'bg-royal-50');
+        const key = btn.getAttribute('data-sector');
+        document.getElementById('sectorDetail').innerHTML = sectorCopy[key] || '';
+      });
+    });
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      }
+      return fallbackCopy(text);
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(ta);
+      return Promise.resolve();
+    }
+
+    let lastMessage = '';
+    document.getElementById('auditForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const biz = document.getElementById('bizName').value.trim();
+      const cat = document.getElementById('bizType').value;
+      const plan = document.getElementById('planSelect').value;
+      if (!biz) {
+        showToast('Please enter your business name and area.');
+        return;
+      }
+      lastMessage = `Hi Abhinav Gajbhiye, I'd like a free 5-minute Google Maps audit for my business.\n\nBusiness: ${biz}\nCategory: ${cat}\nInterested In: ${plan}`;
+      document.getElementById('msgPreviewText').textContent = lastMessage;
+      document.getElementById('msgPreviewBox').classList.remove('hidden');
+      const openWaLink = document.getElementById('openWaLink');
+      if (openWaLink) {
+        openWaLink.href = 'https://wa.me/917000505721?text=' + encodeURIComponent(lastMessage);
+      }
+      copyText(lastMessage).then(() => showToast('WhatsApp message copied! Paste and send.'));
+    });
+
+    document.getElementById('copyAgainBtn').addEventListener('click', () => {
+      if (lastMessage) {
+        copyText(lastMessage).then(() => showToast('Copied again!'));
+      }
+    });
+
+    // Interactive WhatsApp Demo
+    const demoBody = document.getElementById('demoChatBody');
+    const demoStatus = document.getElementById('demoStatus');
+    const tabManual = document.getElementById('demoTabManual');
+    const tabAuto = document.getElementById('demoTabAuto');
+    let currentDemoMode = 'auto';
+
+    function bubbleCustomer(text, time) {
+      return `<div class="flex justify-end"><div class="bg-[#d9fdd3] text-slate-800 rounded-xl rounded-tr-none px-3 py-2 max-w-[85%] shadow-sm">${text}<div class="text-[9px] text-slate-500 text-right mt-0.5">${time}</div></div></div>`;
+    }
+    function bubbleBot(text, time, buttonsHtml = '') {
+      return `<div class="flex justify-start"><div class="bg-white text-slate-800 rounded-xl rounded-tl-none px-3 py-2 max-w-[90%] shadow-sm">${text}<div class="text-[9px] text-slate-400 text-right mt-0.5">${time}</div>${buttonsHtml}</div></div>`;
+    }
+
+    function renderDemo(mode) {
+      currentDemoMode = mode;
+      if (mode === 'manual') {
+        tabManual.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-royal-950 text-gold-400 transition';
+        tabAuto.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-royal-900 transition';
+        demoStatus.textContent = 'last seen 3 hours ago';
+        demoBody.innerHTML =
+          bubbleCustomer('Hi, sofa price & location?', '10:42 PM') +
+          bubbleBot('<em>(No instant bot — owner replies next morning after seeing message.)</em>', '10:42 PM') +
+          bubbleBot('Hello sir, rates start ₹18,000. You can tap our profile icon to check the manual catalog.', '9:15 AM');
+      } else {
+        tabAuto.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-extrabold bg-royal-950 text-gold-400 transition';
+        tabManual.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-600 hover:text-royal-900 transition';
+        demoStatus.textContent = 'online • instant reply bot';
+        const btns = `<div class="mt-2 grid grid-cols-2 gap-1.5">
+          <button type="button" data-demo-reply="catalog" class="demo-action rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold py-1.5 px-2 text-[11px]">View Catalog</button>
+          <button type="button" data-demo-reply="brochure" class="demo-action rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold py-1.5 px-2 text-[11px]">Brochure PDF</button>
+          <button type="button" data-demo-reply="location" class="demo-action rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold py-1.5 px-2 text-[11px]">Location</button>
+          <button type="button" data-demo-reply="visit" class="demo-action rounded-lg border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-900 font-bold py-1.5 px-2 text-[11px]">Book Visit</button>
+        </div>`;
+        demoBody.innerHTML =
+          bubbleCustomer('Hi, sofa price & location?', '10:42 PM') +
+          bubbleBot('<strong>Welcome!</strong> Tap any button below for instant details (24&times;7):', '10:42 PM', btns);
+      }
+    }
+
+    // Event delegation so buttons keep working across repeated taps
+    demoBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('.demo-action');
+      if (!btn) return;
+      const type = btn.getAttribute('data-demo-reply');
+      const replies = {
+        catalog: ['View Catalog', 'Here are our top categories: Sofas (₹18K+), Beds (₹22K+), Wardrobes (₹15K+). What is your approximate budget?'],
+        brochure: ['Brochure PDF', 'Sent! <strong>2026_Product_Brochure.pdf</strong> (4.2 MB) — reply YES for custom sizing quotes.'],
+        location: ['Location', 'Great Eastern Rd, Kumhari (10 AM–9 PM). Google Maps pin sent directly!'],
+        visit: ['Book Visit', 'Great! Available slots tomorrow: <strong>11:30 AM</strong>, <strong>4:00 PM</strong>, or <strong>6:30 PM</strong>. Owner notified!']
+      };
+      const [q, a] = replies[type] || ['Info', 'Sent!'];
+      demoBody.insertAdjacentHTML('beforeend', bubbleCustomer(q, '10:42 PM') + bubbleBot(a, '10:42 PM'));
+      demoBody.scrollTop = demoBody.scrollHeight;
+    });
+
+    tabManual.addEventListener('click', () => renderDemo('manual'));
+    tabAuto.addEventListener('click', () => renderDemo('auto'));
+    document.getElementById('demoResetBtn').addEventListener('click', () => renderDemo(currentDemoMode));
+    renderDemo('auto');
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const answer = btn.nextElementSibling;
+        const icon = btn.querySelector('.faq-icon');
+        const isOpen = !answer.classList.contains('hidden');
+        document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+        document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+        if (!isOpen) {
+          answer.classList.remove('hidden');
+          icon.textContent = '−';
+        }
+      });
+    });
+
+    // EN / Hinglish Toggle
+    let isHinglish = false;
+    document.getElementById('langToggle').addEventListener('click', () => {
+      isHinglish = !isHinglish;
+      const heroTitle = document.getElementById('heroTitleText');
+      const heroSub = document.getElementById('heroSubText');
+      const navCta = document.getElementById('navCta');
+      if (isHinglish) {
+        heroTitle.innerHTML = 'Google Searches Aur WhatsApp Chats Ko <span class="text-gold-400">Paying Customers</span> Mein Badlein.';
+        heroSub.textContent = 'Hum Kumhari, Bhilai aur Raipur ke showrooms, clinics, salons aur gyms ki Google Maps listing rank karate hain, WhatsApp replies fast karte hain aur 5-star reviews badhate hain.';
+        navCta.textContent = 'Free 5-Min Audit';
+        showToast('Language switched to Hinglish');
+      } else {
+        heroTitle.innerHTML = 'Turn Google Searches &amp; WhatsApp Chats Into <span class="text-gold-400">Paying Customers.</span>';
+        heroSub.textContent = 'We help local showrooms, clinics, salons, gyms, and growing businesses rank higher on Google Maps, reply faster on WhatsApp, and collect more 5-star reviews—without tech headaches.';
+        navCta.textContent = 'Free 5-Min Audit';
+        showToast('Language switched to English');
+      }
+    });
+
+    // Privacy modal
+    document.getElementById('privacyBtn').addEventListener('click', () => {
+      document.getElementById('privacyModal').classList.remove('hidden');
+    });
+    document.getElementById('closePrivacyBtn').addEventListener('click', () => {
+      document.getElementById('privacyModal').classList.add('hidden');
+    });
+    document.getElementById('privacyModal').addEventListener('click', (e) => {
+      if (e.target.id === 'privacyModal') {
+        document.getElementById('privacyModal').classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+</html>
